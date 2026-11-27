@@ -1,0 +1,27 @@
+[project]
+name = "aplicocv"
+version = "1.0.0"
+description = "ATS Resume Matcher & Job Tracker - FastAPI + React + Supabase"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "pydantic>=2.7,<3.0",
+    "sqlalchemy>=2.0.30,<3.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "pypdf>=5.0,<7.0",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]  # FastAPI usa Depends()/File() como valores por defecto
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
